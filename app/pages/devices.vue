@@ -19,12 +19,12 @@
         <AddDeviceCard @click="abrirModal" />
       </div>
 
-      <DeviceModal 
+      <!-- <DeviceModal 
         v-if="modalAberto"
         :novo-dispositivo="novoDispositivo"
         @close="fecharModal"
         @submit="enviarFormulario"
-      />
+      /> -->
     </main>
   </div>
 </template>
@@ -39,16 +39,24 @@ interface Dispositivo {
   icone: string
 }
 
+interface Comodo {
+  id_comodo: number
+  nome_comodo: string
+  icone: string
+}
+
 const {
   data: dispositivos,
   pending,
   error
 } = await useFetch<Dispositivo[]>('http://localhost:3000/api/dispositivos')
 
+const { data: comodos } = await useFetch<Comodo[]>('http://localhost:3000/api/comodos')
+
 const modalAberto = ref(false)
 const novoDispositivo = ref({
   nome_dispositivo: '',
-  id_comodo: 1
+  id_comodo: '' as number | string
 })
 
 function abrirModal() {
@@ -57,7 +65,7 @@ function abrirModal() {
 
 function fecharModal() {
   modalAberto.value = false
-  novoDispositivo.value = { nome_dispositivo: '', id_comodo: 1 }
+  novoDispositivo.value = { nome_dispositivo: '', id_comodo: '' }
 }
 
 async function enviarFormulario() {
@@ -104,7 +112,7 @@ async function enviarFormulario() {
   margin-top: 20px;
 }
 
-@media (max-width: 300px) {
+@media (max-width: 640px) {
   .devices-grid {
     grid-template-columns: 1fr;
   }

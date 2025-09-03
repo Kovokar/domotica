@@ -108,7 +108,8 @@ function handleOverlayClick() {
   color: #b0b0b0;
 }
 
-.form-input {
+.form-input,
+.form-select {
   padding: 12px 16px;
   border-radius: 8px;
   border: 2px solid #333;
@@ -118,7 +119,8 @@ function handleOverlayClick() {
   transition: border-color 0.2s ease;
 }
 
-.form-input:focus {
+.form-input:focus,
+.form-select:focus {
   outline: none;
   border-color: #6200ee;
 }
