@@ -42,6 +42,7 @@
   }
 
   .floating-footer ul {
+    margin: 0;
     list-style: none;
     display: flex;
     justify-content: space-around;
@@ -89,6 +90,6 @@
     setTimeout(() => {
       isVisible.value = true
       opacityStyle.value = 1
-    }, 1000) // Atraso de 1 segundo para aparecer o footer
+    }, 500) // Atraso de 1 segundo para aparecer o footer
   })
 </script>
