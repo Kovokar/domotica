@@ -66,11 +66,9 @@ const {
   data: comodos,
   pending,
   error
-} = await useFetch<Comodo[]>(`${config.public.apiBase}/api/comodos`)
+} = await useFetch<Comodo[]>(`http://localhost:3000/api/comodos`)
 
-const { data: dispositivos } = await useFetch<Dispositivo[]>(
-  `${config.public.apiBase}/api/dispositivos`
-)
+const { data: dispositivos } = await useFetch<Dispositivo[]>(`http://localhost:3000/api/comodos`)
 </script>
 
 <style scoped>

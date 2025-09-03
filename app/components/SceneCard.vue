@@ -5,9 +5,7 @@
         <div class="scene-icon">🎬</div>
         <div class="scene-details">
           <h3 class="scene-name">{{ cena.nome_cena }}</h3>
-          <p class="scene-actions-count">
-            {{ cena.acoes.length }} {{ cena.acoes.length === 1 ? 'ação' : 'ações' }}
-          </p>
+         
         </div>
       </div>
       
@@ -24,7 +22,7 @@
     </div>
     
     <div class="scene-preview">
-      <div v-if="cena.acoes.length === 0" class="no-actions">
+      <div v-if="cena" class="no-actions">
         Nenhuma ação configurada
       </div>
       <div v-else class="actions-preview">
@@ -41,9 +39,6 @@
             {{ acao.dispositivo.estado_desejado ? 'ON' : 'OFF' }}
           </div>
         </div>
-        <div v-if="cena.acoes.length > 3" class="more-actions">
-          +{{ cena.acoes.length - 3 }} mais...
-        </div>
       </div>
     </div>
     
@@ -51,7 +46,7 @@
       <button 
         @click.stop="$emit('execute')"
         class="execute-button"
-        :disabled="!cena.ativo || cena.acoes.length === 0"
+        :disabled="!cena.ativo"
       >
         ▶ Executar
       </button>
@@ -91,9 +86,7 @@ defineEmits<{
   execute: []
 }>()
 
-const previewActions = computed(() => 
-  props.cena.acoes.slice(0, 3).sort((a, b) => a.intervalo_segundos - b.intervalo_segundos)
-)
+
 
 function formatTime(seconds: number): string {
   if (seconds === 0) return 'Imediato'
