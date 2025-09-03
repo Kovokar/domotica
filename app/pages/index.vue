@@ -1,4 +1,11 @@
-<template>
+<template class="ainnnnnn">
+
+<body style="
+    margin-top: 0px;
+    margin-bottom: 0px;
+    margin-left: 0px;
+"></body>
+
   <div class="page-container">
     <!-- Cabeçalho -->
     <AppHeader title="Smart Home" />
@@ -33,6 +40,9 @@
           </NuxtLink>
           <NuxtLink to="/devices" class="btn btn-secondary">
             📱 Ver Dispositivos
+          </NuxtLink>
+          <NuxtLink to="/scenes" class="btn btn-tertiary">
+            🎬 Ver Cenas
           </NuxtLink>
         </div>
       </section>
@@ -162,6 +172,15 @@ const { data: dispositivos } = await useFetch<Dispositivo[]>(
 
 .btn-secondary:hover {
   background: #2a2a2a;
+}
+
+.btn-tertiary {
+  background: #2d6a4f;
+  color: #fff;
+}
+
+.btn-tertiary:hover {
+  background: #1b4332;
 }
 
 .loading {
